@@ -339,21 +339,53 @@ spotify-sentiment-analysis/
 
 Dataset mentah, file split CSV, predictions CSV, checkpoint model, arsip ZIP, dan notebook backup tidak disertakan di repositori publik. Artefak evaluasi ringan tetap disimpan di `models/` agar dashboard dan gambar evaluasi dapat ditampilkan.
 
-## Teknologi
+<a id="teknologi"></a>
 
-| Kategori | Teknologi |
-|---|---|
-| Bahasa | Python 3.13.17 (`requires-python = "==3.13.*"`) |
-| Model BiLSTM | TensorFlow 2.22.1, Keras 3.16.0 |
-| Model IndoBERT | PyTorch 2.16.0, Transformers 5.27.0, Hugging Face Hub |
-| Data & evaluasi | pandas, scikit-learn, NumPy |
-| Visualisasi | Matplotlib, Plotly |
-| Dashboard | Streamlit 1.69.0 |
-| Notebook | Jupyter, ipykernel |
-| Dependency | Poetry (`poetry.lock`) dan PDM (`pdm.lock`) |
-| Lingkungan | VS Code untuk pengembangan aplikasi, Google Colab untuk training model |
+## 🛠️ Teknologi yang Digunakan
+
+### Pembelajaran Mendalam
+
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![Keras](https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white)](https://keras.io/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Transformers](https://img.shields.io/badge/Transformers-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/docs/transformers)
+
+### Pemrosesan Bahasa Alami
+
+[![IndoBERT](https://img.shields.io/badge/IndoBERT-Model-blue)](https://huggingface.co/indobenchmark/indobert-base-p1)
+[![Hugging Face Hub](https://img.shields.io/badge/Hugging%20Face%20Hub-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/)
+
+### Pengolahan Data dan Evaluasi
+
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+
+### Visualisasi
+
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=matplotlib&logoColor=white)](https://matplotlib.org/)
+[![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
+
+### Pengembangan Web
+
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+
+### Lingkungan Pengembangan dan Perangkat
+
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/)
+[![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=black)](https://colab.research.google.com/)
+[![Poetry](https://img.shields.io/badge/Poetry-60A5FA?logo=poetry&logoColor=white)](https://python-poetry.org/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/)
 
 Dependency dan versi lengkap ada di [`pyproject.toml`](pyproject.toml).
+
+---
+
+<a id="keterbatasan"></a>
 
 ## Keterbatasan
 
@@ -363,24 +395,138 @@ Dependency dan versi lengkap ada di [`pyproject.toml`](pyproject.toml).
 - **Sumber dan lisensi dataset belum tercatat.** File mentah juga tidak didistribusikan di repositori.
 - **Fitur dashboard masih terbatas.** Prediksi batch hanya menerima text area satu ulasan per baris; belum ada unggah CSV atau ekspor hasil.
 
-## Referensi
+---
 
-- Dataset ulasan Spotify lokal (`data/raw/ulasan_com.spotify.music.csv`, tidak dipublikasikan) dan audit preprocessing di [`preprocessing_manifest.json`](data/processed/audit/preprocessing_manifest.json)
-- Artefak evaluasi di [`models/bilstm_attention/`](models/bilstm_attention) dan [`models/indobert/`](models/indobert)
-- [IndoBERT base p1 — IndoBenchmark](https://huggingface.co/indobenchmark/indobert-base-p1)
-- [Hugging Face Hub](https://huggingface.co/docs/huggingface_hub/) dan [Transformers](https://huggingface.co/docs/transformers/) untuk checkpoint dan model IndoBERT
-- [TensorFlow](https://www.tensorflow.org/) dan [Keras](https://keras.io/) untuk BiLSTM-Attention
-- [PyTorch](https://pytorch.org/) untuk training IndoBERT
-- [Streamlit](https://docs.streamlit.io/) untuk dashboard
+## 📈 Pengembangan Selanjutnya
 
-## Kontributor dan Lisensi
+Rencana berikut disusun untuk meningkatkan kualitas model dan aplikasi ke depan.
 
-**Pengembang:** Siti Miftahul Farihah
+### 🔮 Rencana Fitur
 
-GitHub: [@siti-miftahul-farihah](https://github.com/siti-miftahul-farihah)
+1. **Peningkatan Klasifikasi Sentimen Netral** — Menambah jumlah dan keragaman ulasan netral agar model lebih mampu membedakan sentimen netral dari sentimen positif dan negatif.
+2. **Evaluasi Dataset Eksternal** — Menguji performa model menggunakan ulasan Spotify dari sumber atau periode berbeda untuk mengetahui kemampuan generalisasi model.
+3. **Kalibrasi Confidence** — Meningkatkan keandalan nilai confidence prediksi, terutama pada ulasan yang memiliki makna ambigu.
+4. **Pengembangan Preprocessing Teks** — Menangani bahasa informal, singkatan, variasi ejaan, emoji, dan istilah sehari-hari dalam bahasa Indonesia.
+5. **Riwayat Prediksi** — Menambahkan penyimpanan hasil prediksi agar pengguna dapat melihat kembali riwayat analisis.
+6. **Unggah dan Ekspor CSV** — Memungkinkan pengguna mengunggah dataset ulasan dan mengunduh hasil prediksi batch.
+7. **Optimasi Model** — Mengeksplorasi kompresi dan optimasi model untuk mengurangi waktu inferensi serta kebutuhan memori, khususnya pada IndoBERT.
 
-Repositori ini belum memiliki file `LICENSE` resmi. Metadata `pyproject.toml` memang mencantumkan `license = "MIT"`, tetapi itu belum berarti file lisensi sudah tersedia. Sumber eksternal dan lisensi dataset juga belum tercatat.
+### 🔬 Arah Penelitian
+
+- Membandingkan berbagai model bahasa Indonesia untuk klasifikasi sentimen.
+- Mengkaji strategi penanganan ketidakseimbangan kelas dan pengaruhnya terhadap performa kelas minoritas.
+- Mengeksplorasi mekanisme attention dan arsitektur recurrent alternatif.
+- Menguji ketahanan model terhadap teks tidak baku, bahasa informal, dan variasi ejaan.
+- Membandingkan kecepatan inferensi, penggunaan memori, dan performa prediksi dari berbagai arsitektur model.
 
 ---
 
-Dibuat untuk Ujian Akhir Praktikum Machine Learning.
+<a id="referensi"></a>
+
+## 📚 Referensi
+
+### Artefak Proyek
+
+- Audit preprocessing: [`data/processed/audit/preprocessing_manifest.json`](data/processed/audit/preprocessing_manifest.json)
+- Artefak evaluasi BiLSTM-Attention: [`models/bilstm_attention/`](models/bilstm_attention/)
+- Artefak evaluasi IndoBERT: [`models/indobert/`](models/indobert/)
+
+### Arsitektur Model
+
+- Hochreiter, S., & Schmidhuber, J. (1997). *Long Short-Term Memory*. Neural Computation. [Paper](https://doi.org/10.1162/neco.1997.9.8.1735)
+- Schuster, M., & Paliwal, K. K. (1997). *Bidirectional Recurrent Neural Networks*. IEEE Transactions on Signal Processing. [Paper](https://doi.org/10.1109/78.650093)
+- Bahdanau, D., Cho, K., & Bengio, Y. (2015). *Neural Machine Translation by Jointly Learning to Align and Translate*. ICLR. [Paper](https://arxiv.org/abs/1409.0473)
+- Vaswani, A., et al. (2017). *Attention Is All You Need*. NeurIPS. [Paper](https://arxiv.org/abs/1706.03762)
+- Devlin, J., et al. (2019). *BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding*. NAACL-HLT. [Paper](https://arxiv.org/abs/1810.04805)
+
+### Model Pralatih
+
+- IndoBenchmark. *IndoBERT Base P1*. Hugging Face. [Halaman Model](https://huggingface.co/indobenchmark/indobert-base-p1)
+- Wilie, B., et al. (2020). *IndoNLU: Benchmark and Resources for Evaluating Indonesian Natural Language Understanding*. arXiv. [Paper](https://arxiv.org/abs/2009.01299)
+
+### Dokumentasi dan Perangkat
+
+- [Dokumentasi TensorFlow](https://www.tensorflow.org/)
+- [Dokumentasi Keras](https://keras.io/)
+- [Dokumentasi PyTorch](https://pytorch.org/docs/)
+- [Dokumentasi Hugging Face Transformers](https://huggingface.co/docs/transformers)
+- [Dokumentasi Scikit-learn](https://scikit-learn.org/stable/)
+- [Dokumentasi Streamlit](https://docs.streamlit.io/)
+- [Dokumentasi Pandas](https://pandas.pydata.org/docs/)
+
+---
+
+## 👩‍💻 Kontributor
+
+<a id="kontributor-dan-lisensi"></a>
+
+### Pengembang Proyek
+
+**Siti Miftahul Farihah** — Pengembang Machine Learning dan Aplikasi Web
+
+- Institusi: Universitas Muhammadiyah Malang
+- Mata Kuliah: Machine Learning (UAP)
+- GitHub: [@siti-miftahul-farihah](https://github.com/siti-miftahul-farihah)
+
+Tanggung jawab proyek meliputi eksplorasi dan preprocessing dataset, pengembangan serta pelatihan model BiLSTM-Attention dan IndoBERT, evaluasi model, pengembangan pipeline inferensi, pembuatan dashboard Streamlit, dan dokumentasi proyek.
+
+---
+
+## 📝 Lisensi
+
+Repositori ini belum menyertakan berkas `LICENSE` resmi. Metadata `pyproject.toml` memang mencantumkan `license = "MIT"`, tetapi belum ada berkas lisensi resmi yang menegaskan ketentuan tersebut.
+
+Dataset yang digunakan selama pengembangan tidak didistribusikan melalui repositori ini. Ketentuan lisensi dari sumber asli dataset belum dapat dipastikan.
+
+Library pihak ketiga, model pralatih, dan sumber daya eksternal lainnya tetap mengikuti ketentuan lisensi masing-masing.
+
+---
+
+## 🙏 Ucapan Terima Kasih
+
+- Mata Kuliah Machine Learning dan Laboratorium Informatika Universitas Muhammadiyah Malang.
+- Pengembang TensorFlow, Keras, dan PyTorch atas penyediaan framework pembelajaran mendalam.
+- IndoBenchmark atas model IndoBERT pralatih.
+- Hugging Face atas penyediaan platform penyimpanan model dan library Transformers.
+- Para pengembang dan komunitas Python, Pandas, NumPy, Scikit-learn, dan Streamlit.
+- Komunitas open-source yang menyediakan berbagai perangkat dan sumber pembelajaran.
+
+---
+
+## 📞 Kontak
+
+### Tautan Proyek
+
+- **Repositori:** [Spotify Sentiment Analysis di GitHub](https://github.com/siti-miftahul-farihah/spotify-sentiment-analysis)
+- **Demo Aplikasi:** [Spotify Sentiment Analysis di Streamlit Cloud](https://spotify-sentiment-analysis-smf.streamlit.app)
+- **Pengembang:** [Siti Miftahul Farihah di GitHub](https://github.com/siti-miftahul-farihah)
+
+---
+
+### ⭐ Berikan Star pada repositori ini jika proyek ini bermanfaat!
+
+Dibuat untuk Ujian Akhir Praktikum Machine Learning — Universitas Muhammadiyah Malang.
+
+---
+
+## 📊 Statistik Singkat
+
+| **Metrik** | **Nilai** |
+|---|---:|
+| Dataset Mentah | 100.000 ulasan |
+| Dataset Terpilih | 60.814 ulasan |
+| Dataset Dibuang | 39.186 ulasan |
+| Data Training | 32.264 |
+| Data Validation | 15.209 |
+| Data Testing | 13.341 |
+| Jumlah Kelas Sentimen | 3 |
+| Jumlah Model | 2 |
+| Akurasi Test Terbaik | 83,49% (IndoBERT) |
+| Macro-F1 Test Terbaik | 65,20% (IndoBERT) |
+| Parameter BiLSTM-Attention | 1.587.715 |
+| Parameter IndoBERT | 124.443.651 |
+| Dashboard | Streamlit |
+
+---
+
+**Terakhir Diperbarui:** Desember 2026
