@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import logging
 import math
 import sys
 from collections import Counter
@@ -1478,27 +1479,46 @@ def _empty_single_state_html() -> str:
     """
 
 
-def _handle_single_submission(registry: ModelRegistry, model_name: str, raw_text: str | None) -> None:
+
+def _handle_single_submission(
+    registry: ModelRegistry,
+    model_name: str,
+    raw_text: str | None,
+) -> None:
     st.session_state[SINGLE_ERROR_KEY] = None
     st.session_state[SINGLE_RESULT_KEY] = None
+
     text = "" if raw_text is None else raw_text
+
     if not text.strip():
         st.session_state[SINGLE_ERROR_KEY] = "Ulasan belum diisi."
         return
+
     try:
         predictor = registry.get_predictor(model_name)
         was_loaded = bool(predictor.is_loaded)
+
         with st.spinner(_spinner_message(model_name, was_loaded)):
             result = registry.predict(model_name, text)
+
         if not isinstance(result, PredictionResult):
             raise RuntimeError("Hasil prediksi tidak dikenali.")
+
         st.session_state[SINGLE_RESULT_KEY] = {
             "model": model_name,
             "text": text,
             "result": result,
         }
-    except Exception as exc:  # ditampilkan sebagai pesan ramah tanpa traceback
-        st.session_state[SINGLE_ERROR_KEY] = _friendly_inference_error(exc, model_name)
+
+    except Exception as exc:
+        logging.exception(
+            "Gagal menjalankan prediksi single untuk model %s",
+            model_name,
+        )
+
+        st.session_state[SINGLE_ERROR_KEY] = (
+            _friendly_inference_error(exc, model_name)
+        )
 
 
 def _single_result_panel_header(model_name: str | None = None) -> str:
@@ -1673,43 +1693,72 @@ def _empty_batch_state_html() -> str:
     """
 
 
-def _handle_batch_submission(registry: ModelRegistry, model_name: str, raw_text: str | None) -> None:
+def _handle_batch_submission(
+    registry: ModelRegistry,
+    model_name: str,
+    raw_text: str | None,
+) -> None:
     st.session_state[BATCH_ERROR_KEY] = None
     st.session_state[BATCH_RESULT_KEY] = None
+
     text = "" if raw_text is None else raw_text
+
     if not text.strip():
         st.session_state[BATCH_ERROR_KEY] = "Daftar ulasan masih kosong."
         return
+
     lines = text.splitlines()
+
     if not lines:
         st.session_state[BATCH_ERROR_KEY] = "Tidak ada baris ulasan yang dapat diproses."
         return
-    blank_lines = [str(index + 1) for index, line in enumerate(lines) if not line.strip()]
+
+    blank_lines = [
+        str(index + 1)
+        for index, line in enumerate(lines)
+        if not line.strip()
+    ]
+
     if blank_lines:
         shown = ", ".join(blank_lines[:8])
-        remainder = f", dan {len(blank_lines) - 8} baris lain" if len(blank_lines) > 8 else ""
+        remainder = (
+            f", dan {len(blank_lines) - 8} baris lain"
+            if len(blank_lines) > 8
+            else ""
+        )
         st.session_state[BATCH_ERROR_KEY] = (
             f"Baris {shown}{remainder} kosong atau hanya berisi spasi. "
             "Hapus baris tersebut sebelum menjalankan prediksi."
         )
         return
+
     try:
         predictor = registry.get_predictor(model_name)
         was_loaded = bool(predictor.is_loaded)
+
         with st.spinner(_spinner_message(model_name, was_loaded)):
             results = registry.predict_batch(model_name, lines)
+
         result_list = list(results)
+
         if len(result_list) != len(lines):
-            raise RuntimeError("Jumlah hasil prediksi tidak sesuai dengan jumlah ulasan.")
+            raise RuntimeError(
+                "Jumlah hasil prediksi tidak sesuai dengan jumlah ulasan."
+            )
+
         if not all(isinstance(item, PredictionResult) for item in result_list):
             raise RuntimeError("Hasil prediksi tidak dapat ditampilkan.")
+
         st.session_state[BATCH_RESULT_KEY] = {
             "model": model_name,
             "texts": lines,
             "results": result_list,
         }
-    except Exception as exc:  # ditampilkan sebagai pesan ramah tanpa traceback
-        st.session_state[BATCH_ERROR_KEY] = _friendly_inference_error(exc, model_name)
+
+    except Exception as exc:
+        st.session_state[BATCH_ERROR_KEY] = _friendly_inference_error(
+            exc, model_name
+        )
 
 
 def _batch_result_panel_header(model_name: str | None = None, count: int | None = None) -> str:
