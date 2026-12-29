@@ -1,0 +1,15 @@
+{
+  "best_epoch": 4,
+  "best_val_macro_f1": 0.6529095942299853,
+  "epochs_ran": 5,
+  "early_stopped": false,
+  "patience": 2,
+  "min_delta": 0.002,
+  "steps_per_epoch": 1009,
+  "total_training_steps_planned": 5045,
+  "warmup_steps": 504,
+  "gradient_accumulation_steps": 2,
+  "effective_batch_size": 32,
+  "amp_enabled": true,
+  "restored_best_weights": true
+}

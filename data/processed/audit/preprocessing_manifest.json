@@ -1,0 +1,303 @@
+{
+  "configuration": {
+    "conflict_selection_note": "Label-conflict removal uses labels from the entire dataset, including validation/test periods; test is a retrospective cluster-based holdout after global label-aware cleaning.",
+    "exact_group": {
+      "id": "eg_ + first 16 hex of SHA-256(text_norm UTF-8)",
+      "label_conflict": "drop entire exact group; no majority voting",
+      "representative": "(review_date ASC, source_row ASC)",
+      "short_text": "drop entire exact group when tokens < 2"
+    },
+    "label_mapping": {
+      "negative": 0,
+      "neutral": 1,
+      "positive": 2
+    },
+    "lsh": {
+      "bands": 4,
+      "clustering": "union-find single linkage",
+      "jaccard_integer_test": "20 * intersection >= 17 * union",
+      "jaccard_threshold": "17/20 = 0.85",
+      "mixed_label_rule": "drop entire cluster; no majority voting",
+      "near_duplicate_representative": "(exact_group_min_date ASC, exact_group_kept_review_id ASC)",
+      "rows_per_band": 4
+    },
+    "minhash": {
+      "A_formula": "1 + int.from_bytes(sha256(f'{seed}|A|{i}').digest()[:8], 'big') % (P - 1)",
+      "B_formula": "int.from_bytes(sha256(f'{seed}|B|{i}').digest()[:8], 'big') % P",
+      "base_hash": "BLAKE2b 64-bit, person=b'spot-minhash-v1'",
+      "count": 16,
+      "h_formula": "(A_i * x + B_i) % P",
+      "prime": 2305843009213693951,
+      "seed": "spotify-uap-minhash-v1",
+      "shingle_size": 5,
+      "shingle_text": "text_norm with spaces removed",
+      "uses_python_hash": false
+    },
+    "placeholder_values": [
+      "",
+      "null",
+      "none",
+      "na",
+      "n a",
+      "-",
+      "--",
+      "tes",
+      "test",
+      "testing",
+      "coba",
+      "ok",
+      "okay",
+      "ya",
+      "tidak",
+      "no",
+      "x",
+      "xx",
+      "xxx",
+      "...",
+      "0"
+    ],
+    "rating_to_label": {
+      "1": "negative",
+      "2": "negative",
+      "3": "neutral",
+      "4": "positive",
+      "5": "positive"
+    },
+    "split": {
+      "anchor": "cluster_anchor_date = max_review_date",
+      "cluster_integrity": "all raw rows of a cluster inherit exactly one split",
+      "groupkfold_for_final_dataset": "not required because one representative per cluster is retained",
+      "max_review_date_scope": "latest raw review across all raw rows of all exact groups in cluster, including exact duplicates",
+      "random_split": false,
+      "test": "cluster_anchor_date >= 2025-09-01 00:00:00",
+      "train": "cluster_anchor_date <= 2025-03-31 23:59:59",
+      "validation": "2025-04-01 00:00:00 <= cluster_anchor_date <= 2025-08-31 23:59:59"
+    },
+    "text_normalization": {
+      "casefold": true,
+      "min_tokens": 2,
+      "regex_replace": "[^0-9a-z]+",
+      "regex_replacement": " ",
+      "strip": true,
+      "unicode": "NFKC"
+    }
+  },
+  "counts": {
+    "by_drop_stage_or_selected": {
+      "exact_duplicate": 5739,
+      "exact_label_conflict": 24022,
+      "lt_2_tokens": 4956,
+      "near_dup_label_conflict": 171,
+      "near_dup_redundant": 941,
+      "placeholder": 3357,
+      "selected": 60814
+    },
+    "by_final_status": {
+      "collapsed_to_final_representative": 6580,
+      "dropped_before_canonical": 32335,
+      "excluded_with_mixed_cluster": 271,
+      "selected": 60814
+    },
+    "dropped_rows": 39186,
+    "eligible_exact_groups_before_lsh": 61926,
+    "exact_conflict_groups": 474,
+    "exact_conflict_rows": 24022,
+    "exact_duplicate_rows": 5739,
+    "lsh_candidate_pairs": 91777,
+    "lsh_canonical_input_groups": 61926,
+    "lsh_verified_edges": 1380,
+    "lt_2_tokens_groups": 2004,
+    "lt_2_tokens_rows": 4956,
+    "near_duplicate_clusters_total": 60884,
+    "near_duplicate_label_conflict_representative_rows": 171,
+    "near_duplicate_mixed_cluster_rows_total": 271,
+    "near_duplicate_mixed_clusters": 70,
+    "near_duplicate_pure_clusters": 60814,
+    "near_duplicate_redundant_representative_rows": 941,
+    "non_placeholder_rows": 96643,
+    "placeholder_rows": 3357,
+    "raw_rows": 100000,
+    "selected_rows": 60814
+  },
+  "eligible_exact_group_label_distribution": {
+    "negative": 17007,
+    "neutral": 3937,
+    "positive": 40982
+  },
+  "environment": {
+    "python_full_version": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "python_version": "3.13.17",
+    "unicode_database_version": "15.1.0"
+  },
+  "exact_conflict_period_statistics": {
+    "cross_period_groups": 379,
+    "groups_total": 474,
+    "groups_with_validation_or_test_member": 392,
+    "label_set_counts": {
+      "negative|neutral": 59,
+      "negative|neutral|positive": 70,
+      "negative|positive": 227,
+      "neutral|positive": 118
+    },
+    "period_combination_counts": {
+      "test": 4,
+      "train": 82,
+      "train|test": 79,
+      "train|validation": 65,
+      "train|validation|test": 211,
+      "validation": 9,
+      "validation|test": 24
+    },
+    "rows_total": 24022
+  },
+  "input": {
+    "expected_sha256": "acf050c69826c183b727f8ff2e75dfff530fd77fba9317e756c4759a38f76752",
+    "path": "data/raw/ulasan_com.spotify.music.csv",
+    "sha256": "acf050c69826c183b727f8ff2e75dfff530fd77fba9317e756c4759a38f76752",
+    "size_bytes": 9625277
+  },
+  "manifest_note": "Hashes cover every generated output except this manifest itself.",
+  "near_duplicate_mixed_cluster_period_statistics": {
+    "anchor_period_counts": {
+      "test": 39,
+      "train": 16,
+      "validation": 15
+    },
+    "clusters_total": 70,
+    "clusters_with_validation_or_test_member": 54,
+    "cross_period_clusters": 50,
+    "label_set_counts": {
+      "negative|neutral": 13,
+      "negative|neutral|positive": 2,
+      "negative|positive": 37,
+      "neutral|positive": 18
+    },
+    "period_combination_counts": {
+      "test": 3,
+      "train": 16,
+      "train|test": 22,
+      "train|validation": 14,
+      "train|validation|test": 12,
+      "validation": 1,
+      "validation|test": 2
+    },
+    "rows_total": 271
+  },
+  "outputs": {
+    "audit/label_mapping.json": {
+      "bytes": 53,
+      "sha256": "37d1487643d4a1642c1528e5f0c316243f4512a863f209bb021a5d9e2e162f97"
+    },
+    "audit/spotify_clusters.csv": {
+      "bytes": 11231904,
+      "rows": 60884,
+      "sha256": "e29d91441c60872603ee0abd1482c8cdfd3cd2f8d18cf1b77951055dfc9e9eec"
+    },
+    "audit/spotify_dropped.csv": {
+      "bytes": 11979138,
+      "rows": 39186,
+      "sha256": "20e2508dbe7356749972d6adee45bea1db0db2832afaad3bddcdb2e74ed40cee"
+    },
+    "audit/spotify_lineage.csv": {
+      "bytes": 39117310,
+      "rows": 100000,
+      "sha256": "915063a16523ad01f43b9e90308f7dc884b460f1e0dadefbce5e88e44beadd1e"
+    },
+    "audit/spotify_selected.csv": {
+      "bytes": 27138589,
+      "rows": 60814,
+      "sha256": "2a97318651f487cddc19279c8700ae09fbab7303caf6248d13d9aedf1ea28c1a"
+    },
+    "splits/test.csv": {
+      "bytes": 1665979,
+      "rows": 13341,
+      "sha256": "c2e029d88c1e982474a661f6cb520fcbe5a66668ea7217375fdd35f8aa3b6f65"
+    },
+    "splits/train.csv": {
+      "bytes": 3900547,
+      "rows": 32264,
+      "sha256": "57c771cd73474ded640bee3e458711db3ac9d2f3314e5604bff1485aeb7d513d"
+    },
+    "splits/validation.csv": {
+      "bytes": 1867606,
+      "rows": 15209,
+      "sha256": "5a504f427036688cf9e1ea4cbcddb782935e02aabc77d2e0132ed2349c7a81c6"
+    }
+  },
+  "pipeline_version": "spotify-preprocessing-v1",
+  "raw_label_distribution": {
+    "negative": 19689,
+    "neutral": 4641,
+    "positive": 75670
+  },
+  "selected_label_distribution": {
+    "negative": 16893,
+    "neutral": 3903,
+    "positive": 40018
+  },
+  "split_summary": {
+    "test": {
+      "cluster_anchor_max": "2025-12-31 17:27:52",
+      "cluster_anchor_min": "2025-09-01 00:34:01",
+      "clusters": 13341,
+      "lineage_raw_review_date_max": "2025-12-31 17:27:52",
+      "lineage_raw_review_date_min": "2024-05-23 07:18:08",
+      "lineage_rows_inheriting_split": 18227,
+      "selected_label_counts": {
+        "negative": 3655,
+        "neutral": 854,
+        "positive": 8832
+      },
+      "selected_label_id_counts": {
+        "0": 3655,
+        "1": 854,
+        "2": 8832
+      },
+      "selected_review_date_max": "2025-12-31 17:27:52",
+      "selected_review_date_min": "2024-05-23 07:18:08",
+      "selected_rows": 13341
+    },
+    "train": {
+      "cluster_anchor_max": "2025-03-31 23:31:57",
+      "cluster_anchor_min": "2024-05-23 06:54:29",
+      "clusters": 32264,
+      "lineage_raw_review_date_max": "2025-03-31 23:31:57",
+      "lineage_raw_review_date_min": "2024-05-23 06:54:29",
+      "lineage_rows_inheriting_split": 32801,
+      "selected_label_counts": {
+        "negative": 9691,
+        "neutral": 2142,
+        "positive": 20431
+      },
+      "selected_label_id_counts": {
+        "0": 9691,
+        "1": 2142,
+        "2": 20431
+      },
+      "selected_review_date_max": "2025-03-31 23:31:57",
+      "selected_review_date_min": "2024-05-23 06:54:29",
+      "selected_rows": 32264
+    },
+    "validation": {
+      "cluster_anchor_max": "2025-08-31 23:31:32",
+      "cluster_anchor_min": "2025-04-01 00:03:02",
+      "clusters": 15209,
+      "lineage_raw_review_date_max": "2025-08-31 23:31:32",
+      "lineage_raw_review_date_min": "2024-05-23 13:15:49",
+      "lineage_rows_inheriting_split": 16366,
+      "selected_label_counts": {
+        "negative": 3547,
+        "neutral": 907,
+        "positive": 10755
+      },
+      "selected_label_id_counts": {
+        "0": 3547,
+        "1": 907,
+        "2": 10755
+      },
+      "selected_review_date_max": "2025-08-31 23:31:32",
+      "selected_review_date_min": "2024-05-23 13:15:49",
+      "selected_rows": 15209
+    }
+  }
+}

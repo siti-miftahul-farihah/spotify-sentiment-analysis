@@ -1,0 +1,156 @@
+{
+  "experiment": "indobert_sentiment",
+  "notebook": "notebooks/03_indobert_colab.ipynb",
+  "seed": 42,
+  "dataset": {
+    "train_path": "data/processed/splits/train.csv",
+    "validation_path": "data/processed/splits/validation.csv",
+    "test_path": "data/processed/splits/test.csv",
+    "feature": "text",
+    "target": "label_id",
+    "label_mapping": {
+      "negative": 0,
+      "neutral": 1,
+      "positive": 2
+    },
+    "rows": {
+      "train": 32264,
+      "validation": 15209,
+      "test": 13341
+    },
+    "label_counts": {
+      "train": {
+        "negative": 9691,
+        "neutral": 2142,
+        "positive": 20431
+      },
+      "validation": {
+        "negative": 3547,
+        "neutral": 907,
+        "positive": 10755
+      },
+      "test": {
+        "negative": 3655,
+        "neutral": 854,
+        "positive": 8832
+      }
+    },
+    "preprocessing": "frozen; tidak diubah; tanpa oversampling/augmentasi"
+  },
+  "tokenizer": {
+    "pretrained": "indobenchmark/indobert-base-p1",
+    "class": "BertTokenizer",
+    "vocabulary_size": 30521,
+    "model_max_length": 1000000000000000019884624838656,
+    "fit_on": "pretrained fixed; statistik panjang token hanya dari train",
+    "train_length_stats": {
+      "rows": 32264,
+      "mean": 16.27,
+      "median": 11.0,
+      "p90": 33.0,
+      "p95": 45.0,
+      "p99": 81.0,
+      "max": 372,
+      "coverage_le_max_len_pct": 99.97,
+      "truncated_gt_max_len_pct": 0.03
+    }
+  },
+  "sequence": {
+    "max_length": 128,
+    "padding": "max_length",
+    "truncation": true
+  },
+  "model": {
+    "pretrained": "indobenchmark/indobert-base-p1",
+    "architecture": "AutoModelForSequenceClassification (IndoBERT base p1)",
+    "num_labels": 3,
+    "id2label": {
+      "0": "negative",
+      "1": "neutral",
+      "2": "positive"
+    },
+    "label2id": {
+      "negative": 0,
+      "neutral": 1,
+      "positive": 2
+    },
+    "total_parameters": 124443651,
+    "trainable_parameters": 124443651,
+    "framework": "PyTorch + Hugging Face Transformers"
+  },
+  "training": {
+    "device": "cuda",
+    "train_batch_size": 16,
+    "eval_batch_size": 32,
+    "gradient_accumulation_steps": 2,
+    "effective_batch_size": 32,
+    "max_epochs": 5,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "mixed_precision": "fp16 autocast + GradScaler saat CUDA tersedia; fp32 di CPU",
+    "loss": "CrossEntropyLoss dengan class weights",
+    "class_weights": {
+      "negative": 1.1097581948887283,
+      "neutral": 5.0208527855586675,
+      "positive": 0.5263896366632405
+    },
+    "class_weights_source": "train only",
+    "early_stopping": {
+      "monitor": "val_macro_f1",
+      "mode": "max",
+      "patience": 2,
+      "min_delta": 0.002,
+      "restore_best_weights": true
+    },
+    "checkpoint": {
+      "monitor": "val_macro_f1",
+      "mode": "max",
+      "save_best_only": true,
+      "directory": "best_model"
+    },
+    "test_usage": "evaluasi final setelah model terbaik dipilih dari validation"
+  },
+  "artifacts": {
+    "best_model_directory": "best_model",
+    "config": "config.json",
+    "class_weights": "class_weights.json",
+    "label_mapping": "label_mapping.json",
+    "history": [
+      "history.csv",
+      "history.json"
+    ],
+    "training_summary": "training_summary.json",
+    "learning_curves": "learning_curves.png",
+    "classification_report": [
+      "classification_report_validation.{csv,json,txt}",
+      "classification_report_test.{csv,json,txt}"
+    ],
+    "metrics": [
+      "metrics_validation.json",
+      "metrics_test.json"
+    ],
+    "confusion_matrix": [
+      "confusion_matrix_validation.{csv,png}",
+      "confusion_matrix_test.{csv,png}"
+    ],
+    "predictions": [
+      "predictions_validation.csv",
+      "predictions_test.csv"
+    ]
+  },
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cuda_version": "13.0",
+    "cuda_available": true,
+    "gpu": "Tesla T4"
+  }
+}

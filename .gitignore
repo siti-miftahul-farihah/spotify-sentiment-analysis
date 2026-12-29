@@ -1,0 +1,39 @@
+# Python & tooling
+*.py[codz]
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.pdm-python
+
+# Virtual environment & secrets
+.venv/
+.env
+
+# Arsip
+*.zip
+
+# Dataset mentah dan CSV berisi data ulasan
+data/raw/
+data/processed/splits/
+data/processed/audit/spotify_*.csv
+models/**/predictions_*.csv
+*.csv
+
+# Pengecualian CSV agregat ringan (tidak memuat data ulasan)
+!models/*/classification_report_*.csv
+!models/*/confusion_matrix_*.csv
+!models/*/history.csv
+
+# Checkpoint model besar
+models/**/*.keras
+models/**/*.safetensors
+models/**/*.h5
+models/**/*.pt
+models/**/*.pth
+models/**/*.bin
+models/**/*.onnx
+models/indobert/best_model/
+
+# Notebook backup
+notebooks/03_indobert_colab_recovered_backup.ipynb

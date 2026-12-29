@@ -1,0 +1,169 @@
+{
+  "experiment": "bilstm_attention_sentiment",
+  "notebook": "notebooks/02_bilstm_attention_colab.ipynb",
+  "seed": 42,
+  "dataset": {
+    "train_path": "data\\processed\\splits\\train.csv",
+    "validation_path": "data\\processed\\splits\\validation.csv",
+    "test_path": "data\\processed\\splits\\test.csv",
+    "feature": "text",
+    "target": "label_id",
+    "label_mapping": {
+      "negative": 0,
+      "neutral": 1,
+      "positive": 2
+    },
+    "rows": {
+      "train": 32264,
+      "validation": 15209,
+      "test": 13341
+    },
+    "label_counts": {
+      "train": {
+        "negative": 9691,
+        "neutral": 2142,
+        "positive": 20431
+      },
+      "validation": {
+        "negative": 3547,
+        "neutral": 907,
+        "positive": 10755
+      },
+      "test": {
+        "negative": 3655,
+        "neutral": 854,
+        "positive": 8832
+      }
+    },
+    "preprocessing": "frozen; tidak diubah; tanpa oversampling/augmentasi"
+  },
+  "tokenizer": {
+    "type": "whitespace",
+    "normalization": "none (tanpa lowercase/punctuation/stopword/stemming tambahan)",
+    "fit_on": "train only",
+    "min_frequency": 2,
+    "max_vocab": 15000,
+    "vocabulary_size": 11564,
+    "special_tokens": {
+      "PAD": {
+        "token": "<pad>",
+        "id": 0
+      },
+      "UNK": {
+        "token": "<unk>",
+        "id": 1
+      }
+    },
+    "unique_train_tokens": 38256,
+    "eligible_train_tokens_min_freq": 11562,
+    "stats": {
+      "train": {
+        "total_tokens": 361903,
+        "oov_tokens": 26694,
+        "oov_rate_pct": 7.376
+      },
+      "validation": {
+        "total_tokens": 174544,
+        "oov_tokens": 16100,
+        "oov_rate_pct": 9.224
+      },
+      "test": {
+        "total_tokens": 158212,
+        "oov_tokens": 14547,
+        "oov_rate_pct": 9.1946
+      }
+    }
+  },
+  "sequence": {
+    "max_length": 64,
+    "padding": "post",
+    "truncation": "post"
+  },
+  "model": {
+    "input": "token_ids int32 (batch, 64)",
+    "embedding_dim": 128,
+    "embedding_trainable": true,
+    "embedding_mask_zero": true,
+    "spatial_dropout": 0.25,
+    "bilstm_units_per_direction": 64,
+    "bilstm_merge_mode": "concat",
+    "lstm_dropout": 0.2,
+    "recurrent_dropout": 0.0,
+    "attention": {
+      "type": "temporal_additive_attention",
+      "units": 64,
+      "mask": "padding mask dari token_ids != 0 diberikan eksplisit",
+      "implementation": "src/attention.py:TemporalAdditiveAttention"
+    },
+    "dropout_after_attention": 0.3,
+    "dense_units": 3,
+    "output_activation": "softmax",
+    "parameter_count": 1587715
+  },
+  "training": {
+    "batch_size": 32,
+    "max_epochs": 20,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "clipnorm": 1.0,
+    "loss": "SparseCategoricalCrossentropy",
+    "class_weights": {
+      "negative": 1.1097581948887283,
+      "neutral": 5.0208527855586675,
+      "positive": 0.5263896366632405
+    },
+    "class_weights_source": "train only",
+    "shuffle_train": true,
+    "early_stopping": {
+      "monitor": "val_macro_f1",
+      "mode": "max",
+      "patience": 4,
+      "min_delta": 0.002,
+      "restore_best_weights": true
+    },
+    "checkpoint": {
+      "monitor": "val_macro_f1",
+      "mode": "max",
+      "save_best_only": true,
+      "path": "best_model.keras"
+    },
+    "test_usage": "evaluasi final setelah model terbaik dipilih dari validation"
+  },
+  "artifacts": {
+    "best_model": "best_model.keras",
+    "config": "config.json",
+    "vocabulary": "vocabulary.json",
+    "class_weights": "class_weights.json",
+    "label_mapping": "label_mapping.json",
+    "history": [
+      "history.csv",
+      "history.json"
+    ],
+    "learning_curves": "learning_curves.png",
+    "classification_report": [
+      "classification_report_validation.{csv,json,txt}",
+      "classification_report_test.{csv,json,txt}"
+    ],
+    "metrics": [
+      "metrics_validation.json",
+      "metrics_test.json"
+    ],
+    "confusion_matrix": [
+      "confusion_matrix_validation.{csv,png}",
+      "confusion_matrix_test.{csv,png}"
+    ],
+    "predictions": [
+      "predictions_validation.csv",
+      "predictions_test.csv"
+    ]
+  },
+  "environment": {
+    "python": "3.13.17",
+    "tensorflow": "2.22.1",
+    "keras": "3.16.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

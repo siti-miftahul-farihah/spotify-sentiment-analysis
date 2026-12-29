@@ -1,0 +1,15 @@
+[project]
+name = "spotify-sentiment-analysis"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "siti miftahul farihah", email = "sitimiftahulfarihah@webmail.umm.ac.id"},
+]
+dependencies = ["tensorflow==2.22.1", "torch==2.16.0", "transformers==5.27.0", "pandas>=3.1.2", "scikit-learn>=1.10.0", "matplotlib>=3.11.2", "streamlit>=1.69.0", "jupyter>=1.1.1", "ipykernel>=7.4.0", "plotly>=7.3.0"]
+requires-python = "==3.13.*"
+readme = "README.md"
+license = "MIT"
+
+
+[tool.pdm]
+distribution = false

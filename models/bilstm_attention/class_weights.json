@@ -1,0 +1,20 @@
+{
+  "computed_from": "train only",
+  "formula": "n_train / (NUM_CLASSES * count_train_per_class)",
+  "n_train": 32264,
+  "train_counts": {
+    "negative": 9691,
+    "neutral": 2142,
+    "positive": 20431
+  },
+  "weights_by_id": {
+    "0": 1.1097581948887283,
+    "1": 5.0208527855586675,
+    "2": 0.5263896366632405
+  },
+  "weights_by_label": {
+    "negative": 1.1097581948887283,
+    "neutral": 5.0208527855586675,
+    "positive": 0.5263896366632405
+  }
+}
