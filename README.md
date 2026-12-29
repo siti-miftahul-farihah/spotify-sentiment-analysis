@@ -778,15 +778,17 @@ Metadata [`pyproject.toml`](pyproject.toml) mencantumkan `license = "MIT"`. Namu
 
 ## Status Repositori dan Deployment
 
-Status pada saat finalisasi dokumentasi (29 Desember 2026):
+Status terkini (29 Desember 2026):
 
 | Item | Status |
 |---|---|
-| Repository Git lokal | Branch `master`; belum memiliki commit dan belum memiliki remote |
-| Repository GitHub | [siti-miftahul-farihah/spotify-sentiment-analysis](https://github.com/siti-miftahul-farihah/spotify-sentiment-analysis) — publik, tetapi belum berisi commit/README proyek (`size=0`, endpoint README 404) pada audit 29 Desember 2026 |
+| Repository Git lokal | Branch `main`; memiliki initial commit dan remote `origin` |
+| Repository GitHub | [siti-miftahul-farihah/spotify-sentiment-analysis](https://github.com/siti-miftahul-farihah/spotify-sentiment-analysis) — publik dan sudah berisi 58 file |
+| Initial commit | `47375afcb0894a9b7eee51b39f4f9afafced1e03` — `Initial commit: Spotify sentiment analysis project` |
+| `README.md` | Sudah berhasil dipublikasikan di branch `main` |
 | Deployment Streamlit | Belum tersedia; aplikasi dijalankan secara lokal |
 | Live demo | Belum tersedia |
-| File `LICENSE` | Belum tersedia; metadata `pyproject.toml` mencantumkan MIT |
+| File `LICENSE` | Belum tersedia; metadata MIT di `pyproject.toml` bukan berarti file `LICENSE` sudah ada |
 
 > **Catatan publikasi:** `.gitignore` mengabaikan seluruh arsip `*.zip`, dataset mentah dan CSV berisi ulasan (termasuk split, CSV audit, dan predictions CSV), checkpoint model besar (`*.keras`, `*.safetensors`, dan folder `models/indobert/best_model/`), serta notebook backup `notebooks/03_indobert_colab_recovered_backup.ipynb`. Artefak ringan di `models/`—config, metrik JSON, classification report, history, learning curves, confusion matrix, vocabulary, label mapping, class weights, dan training summary—tetap disertakan, sehingga enam gambar evaluasi yang direferensikan README tersedia di GitHub. Checkpoint BiLSTM-Attention, folder checkpoint/tokenizer IndoBERT, dan dataset perlu disediakan terpisah di luar Git (misalnya melalui GitHub Releases atau penyimpanan lain). `indobert_artifacts.zip` (±463 MB) diabaikan dan tidak akan ikut push. File `LICENSE` belum ditambahkan dan masih menunggu keputusan pemilik proyek.
 
