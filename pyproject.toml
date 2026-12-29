@@ -13,3 +13,6 @@ license = "MIT"
 
 [tool.pdm]
 distribution = false
+
+[tool.poetry]
+package-mode = false
